@@ -29,7 +29,7 @@ Make two lengths of tubing for indoors and outdoors. The outdoor tubing should e
 
 ### Seal Window
 
-Seal any remaining areas around the window
+Seal any remaining areas around the window.
 
 ### Prep Sensor Box
 
@@ -50,3 +50,7 @@ Ensure that the Raspberry Pi is saving sensor values.
 Estimate the volume of the room, taking into account adjacent connected rooms.
 
 **Write down a rough floorplan of the room, with dimensions, your calculated volume, and the location of the sensor and other relevant items.**
+
+## Save data
+
+Make a new folder in the Dropbox data folder (talk to Scott for access to this). Add a README to the new folder with all of the information captured above and any other observations you have. Add the logged data from the Raspberry Pi once it is collected.
