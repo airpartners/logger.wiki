@@ -76,12 +76,12 @@ To start the program (this is also independent of starting at boot):
 sudo systemctl start logger
 ```
 
-To turn disable the automatic starting:
+To turn off the automatic starting on boot:
 ```shell
 sudo systemctl disable logger
 ```
 
-To enable the automatic starting:
+To turn on the automatic starting on boot:
 ```shell
 sudo systemctl enable logger
 ```
@@ -100,7 +100,7 @@ To view a live feed of the program's output, include the `-f/--follow` option:
 journalctl -f -u logger
 ```
 
-<!-- 
+<!--
 ### Running the Logging Program Directly
 
 1. `cd` into the folder that the script is located in - it should be something like `~/ade-logger/`
@@ -123,7 +123,7 @@ journalctl -f -u logger
 
 The Raspberry Pi has probably failed to start correctly for one reason or another. Try each of these steps, in order, checking for results after each one:
 
-1. Try removing the power, waiting briefly, and plugging the power back in. 
+1. Try removing the power, waiting briefly, and plugging the power back in.
 2. Remove the power, remove the microSD card, reinsert the microSD card, and plug power back in.
 3. Connect the serial cable and check for any output.
 4. Connect a monitor and keyboard and check for any output.
@@ -139,6 +139,6 @@ The program homes the 3-way valve every time it starts, so this probably means t
 
 ### Logging Program Fails
 
-In this case the Python script is repeatedly failing for one reason or another. This is most likely due to a serial communication error - the MCPC or motor controller may not be connected, the connections may be mis-configured, or they may not be responding.
+In this case the Python script is repeatedly failing for one reason or another. This is most likely due to a serial communication error - the MCPC or motor controller may not be connected, the connections may be misconfigured, or they may not be responding.
 
 See [Connecting to the Raspberry Pi](#connecting-to-the-raspberry-pi) and [Configuring Component Serial Connections](#configuring-component-serial-connections), and [Monitoring the Logging Program Output](#monitoring-the-logging-program-output).
