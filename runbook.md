@@ -141,4 +141,4 @@ The program homes the 3-way valve every time it starts, so this probably means t
 
 In this case the Python script is repeatedly failing for one reason or another. This is most likely due to a serial communication error - the MCPC or motor controller may not be connected, the connections may be misconfigured, or they may not be responding.
 
-See [Connecting to the Raspberry Pi](#connecting-to-the-raspberry-pi) and [Configuring Component Serial Connections](#configuring-component-serial-connections), and [Monitoring the Logging Program Output](#monitoring-the-logging-program-output).
+See [Connecting to the Raspberry Pi](#connecting-to-the-raspberry-pi) and [Configuring Component Serial Connections](provisioning#connect-to-serial-devices), and [Monitoring the Logging Program Output](#monitoring-the-logging-program-output).

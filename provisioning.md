@@ -141,7 +141,7 @@ And after it boots for the first time (and the final format of the microSD card)
 When the RPi boots up, you'll need to login to it somehow. There are several options:
 - Connect a monitor and keyboard
 - Enable [SSH](https://en.wikipedia.org/wiki/Ssh_(Secure_Shell)) - depending on your setup, this may mean configuring your laptop, network, and/or the RPi itself more. I won't go over it here, but the internet and [the Raspberry Pi Foundation's documentation](https://www.raspberrypi.org/documentation/remote-access/) covers this in more detail.
-- Enable the serial console and and access it from another computer. IMHO, this is the fastest and simplest option, as long as you have the right hardware. The [runbook](runbook.md#connecting-to-the-raspberry-pi) covers this in more detail.
+- Enable the serial console and and access it from another computer. IMHO, this is the fastest and simplest option, as long as you have the right hardware. The [runbook](runbook#connecting-to-the-raspberry-pi) covers this in more detail.
 
 I'd suggest _using the serial console_ - there is already [a cable](https://www.adafruit.com/product/954) in each sensor box. Follow [Adafruit's guide](https://learn.adafruit.com/adafruits-raspberry-pi-lesson-5-using-a-console-cable) to set it up.
 
@@ -261,7 +261,7 @@ git clone https://github.com/airpartners/logger.git /home/pi/ade-logger
 
 ### Connect to serial devices
 
-As mentioned in the [runbook](runbook.md#configuring-the-logging-program), the logging program is configured with a `logger.env` file.
+As mentioned in the [runbook](runbook#configuring-the-logging-program), the logging program is configured with a `logger.env` file.
 To create this file, copy the example from the repository directory:
 ```shell
 sudo cp /home/pi/ade-logger/logger.env.template /boot/logger.env
@@ -279,7 +279,7 @@ Once you have the correct files for each device, set them in the new `/boot/logg
 
 ### Install systemd service and run
 
-`systemd` is used to run the logging program automatically, see the [runbook's Running the Logging Program](runbook.md#running-the-logging-program) section for more info.
+`systemd` is used to run the logging program automatically, see the [runbook's Running the Logging Program](runbook#running-the-logging-program) section for more info.
 
 You need to install the "service file" for the logger program and enable it to run the folder
 
@@ -310,7 +310,7 @@ At this point you should be able to run the logging program with
 sudo systemctl start logger
 ```
 
-See [Running the Logging Program](runbook.md#running-the-logging-program), [Monitoring the Logging Program Output](runbook.md#monitoring-the-logging-program-output), and [Troubleshooting](runbook.md#troubleshooting) for more information.
+See [Running the Logging Program](runbook#running-the-logging-program), [Monitoring the Logging Program Output](runbook#monitoring-the-logging-program-output), and [Troubleshooting](runbook#troubleshooting) for more information.
 
 ### Setup and configure pijuice service
 
