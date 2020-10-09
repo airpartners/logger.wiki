@@ -17,7 +17,13 @@ The internet has a lot of available resources for learning about Linux/Unix-like
 
 This is a Raspberry Pi, so you have a variety of options for connecting - you can plug a monitor and keyboard in directly, SSH into it if connected to a network (or after configuring your laptop). For quick and portable access however, I'd recommend using a _serial console cable_. This is a usb dongle that you plug your laptop and the header pins of the Pi, giving you a shell prompt just like connecting to a monitor/keyboard or using SSH.
 
-To setup the Adafruit console cable, [follow their guide](https://learn.adafruit.com/adafruits-raspberry-pi-lesson-5-using-a-console-cable). Take special care to _not connect the red lead_, as the Raspberry Pi's in our kits have their own power supply. Once connected, you should end up at the standard command line prompt:
+To setup the Adafruit console cable, [follow their guide](https://learn.adafruit.com/adafruits-raspberry-pi-lesson-5-using-a-console-cable). Take special care to _not connect the red lead_, as the Raspberry Pi's in our kits have their own power supply. 
+
+If setup is complete, run the following to connect:
+```
+sudo screen /dev/ttyUSB0 115200
+```
+Once connected, you should end up at the standard command line prompt:
 ```shell
 pi@raspberrypi:~$
 ```
