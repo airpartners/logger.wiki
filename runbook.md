@@ -23,7 +23,7 @@ If setup is complete, run the following to connect:
 ```
 sudo screen /dev/ttyUSB0 115200
 ```
-Once connected, you should end up at the standard command line prompt:
+Once connected, provide the username and password.  The raspi uses the default username/password. You should end up at the standard command line prompt:
 ```shell
 pi@raspberrypi:~$
 ```
