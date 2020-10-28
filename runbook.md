@@ -137,7 +137,7 @@ The Raspberry Pi has probably failed to start correctly for one reason or anothe
 
 ### Raspberry Pi boots but valve does not home
 
-If the valve does not home but the Raspberry Pi _does boot correctly_, there is potentially a problem with the logging program or the wiring/connection of the motor controller (see [Logging Program Fails](#logging-program-fails)).
+If the valve does not home but the Raspberry Pi _does boot correctly_, there is potentially a problem with the logging program or the wiring/connection of the motor controller (see [Logging Program Fails](#logging-program-fails)). Try starting the logging program manually after the Raspberry Pi boots up.
 
 ### 3-way valve does not stop homing/homes repeatedly
 
