@@ -145,6 +145,9 @@ The program homes the 3-way valve every time it starts, so this probably means t
 
 ### Logging Program Fails
 
-In this case the Python script is repeatedly failing for one reason or another. This is most likely due to a serial communication error - the MCPC or motor controller may not be connected, the connections may be misconfigured, or they may not be responding.
+In this case the Python script is repeatedly failing for one reason or another. This is most likely due to a serial communication error - the MCPC or motor controller may not be connected, the connections may be misconfigured, or they may not be responding. See [Connecting to the Raspberry Pi](#connecting-to-the-raspberry-pi) and [Configuring Component Serial Connections](provisioning#connect-to-serial-devices), and [Monitoring the Logging Program Output](#monitoring-the-logging-program-output).
 
-See [Connecting to the Raspberry Pi](#connecting-to-the-raspberry-pi) and [Configuring Component Serial Connections](provisioning#connect-to-serial-devices), and [Monitoring the Logging Program Output](#monitoring-the-logging-program-output).
+To see the output of the logging program, you can check if its running using `sudo systemctl status logger`. If it is running, run `journalctl -f -u logger` to see the current output. This should provide some insight into what particular line is failing (for example, if there is a limit switch error, the valve may just constantly reset). 
+
+From there, there are a few [testing programs](https://github.com/airpartners/logger/tree/master/test) you can use to iteratively debug each component of the system, from the serial connection to the component itself. If you are truly stuck and have exhausted manual testing and consulting the manual, reach out to Scott about getting in touch with external contacts.
+
