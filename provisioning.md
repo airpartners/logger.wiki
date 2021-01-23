@@ -8,7 +8,7 @@ You can create an ISO file from the microsd card, allowing you to backup and res
 
 This article covers how to do it: <https://raspberrytips.com/backup-raspberry-pi/#Create_an_image_of_the_SD_card>
 
-TODO: figure out how to "shrink" the partitions, making the resulting ISO much smaller. This is what the RPi foundation does for the base images they distribute.
+As mentioned in [Issue 15](https://github.com/airpartners/logger/issues/15), we should figure out how to "shrink" the partitions, making the resulting ISO much smaller. This is what the RPi foundation does for the base images they distribute.
 
 ## Notes on using the RPi/Sensor Box
 
