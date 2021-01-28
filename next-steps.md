@@ -1,6 +1,5 @@
 Welcome current/new Air Quality team member(s)! Here's what's on the agenda since the end of the Fall 2020 Semester:
 - We're seeing some limit switch issues on the motor controller board. Here's the [issue](https://github.com/airpartners/logger/issues/1) tracking it. An important note for debugging this on sensor box 2 is that the connection is a little weird because we weren't able to get the appropriate connector due to lack of stockroom access. As a result, the limit switch is configured on the Y+, Y- pins, but it should be the same except for a change in the expected latch configuration.
-- We still need to buy another PiJuice UPS. [This](https://www.digikey.com/products/en?keywords=PIS-0212&v=1910) is where it's available. If it's ever in stock, please buy it and then test that it works as expected. Both raspberry pis should already have con
 - We're seeing an MCPC logger error when trying to get a constant 1 Hz data stream saved to the Raspberry Pi. Here's the [issue](https://github.com/airpartners/logger/issues/2) tracking it.
 - Other tasks and issues that come up while trying to do some cleanup and debugging over winter break exist in the [Issues](https://github.com/airpartners/logger/issues) section of this repository.
 
