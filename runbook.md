@@ -122,6 +122,25 @@ journalctl -f -u logger
   ```shell
   export $(grep -v '^#' logger.env | xargs)
   ``` -->
+### Connecting the Raspberry Pi to the Internet
+If you need to connect the raspberry pi to the internet (for operations such as sending and receiving data files, pulling down code and pushing new code to git, etc.) and have already set up the USB wifi dongle (as part of [Provisioning](https://github.com/airpartners/logger/wiki/provisioning#connect-to-network), you can connect to a new network with the following steps:
+
+First, check that the network you want to connect to. adding the SSID and password to the wpa_supplicant configuration file by calling 
+```shell
+sudo iw dev wlan0 scan | grep SSID
+```
+Then, open the wpa_supplicant file in your editor of choice (vim shown here)
+```shell
+sudo vim /etc/wpa_supplicant/wpa_supplicant.conf
+```
+
+Add the network details to the very bottom of the file in the following format:
+```shell
+network={
+    ssid="POPULATE_SSID_HERE"
+    psk="POPULATE_PASSWORD_HERE"
+}
+```
 
 ## Troubleshooting
 
