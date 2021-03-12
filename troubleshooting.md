@@ -1,5 +1,6 @@
 # Troubleshooting
-TODO issue 31
+This page contains guidance about common failures and debugging techniques for the sensor box hardware and software.
+
 ## Common Failures
 ### Raspberry Pi does not respond/3-way valve never homes
 
@@ -25,4 +26,11 @@ In this case the Python script is repeatedly failing for one reason or another. 
 
 To see the output of the logging program, you can check if its running using `sudo systemctl status logger`. If it is running, run `journalctl -f -u logger` to see the current output. This should provide some insight into what particular line is failing (for example, if there is a limit switch error, the valve may just constantly reset). 
 
+## Debugging Techniques
+### MCPC Failures
+TODO issue 31 and 23
+### Three-Way Valve Failures
+TODO issue 31
+### Testing Software
 From there, there are a few [testing programs](https://github.com/airpartners/logger/tree/master/test) you can use to iteratively debug each component of the system, from the serial connection to the component itself. If you are truly stuck and have exhausted manual testing and consulting the manual, reach out to Scott about getting in touch with external contacts.
+
