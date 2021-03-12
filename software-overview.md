@@ -2,7 +2,7 @@
 TODO issue 32
 # Provisioning Overview
 TODO issue 32
-## Partitioning Background and Rationale
+## Partitioning Rationale
 _If you aren't familiar with hard drives, partitions, or filesystems (or you'd like a refresher) this is for you!_
 
 Hard drives are usually divided up into groups called _partitions_. Each partition can be _formatted_ with a different _filesystem_, which have different features and compatibility across operating systems. When you plug in a hard drive to your computer, you'll usually see all of the partitions on that hard drive appear as separate disks (on a windows computer, for example, what is listed as the `C:\` drive is actually the main windows partition on your hard drive, probably formatted with a filesystem called `NTFS`). In unix operating systems, partitions from hard drives can be _mounted_ so they appear as directories within other partitions.
@@ -20,6 +20,66 @@ Some common filesystems are:
 Various commercial/paid drivers also exist for Windows and MacOS.
 
 In the case of the Raspberry Pi, the `boot` partition is formatted with `FAT`, and the `rootfs` partition is formatted with `ext4`. This means that the `boot` partition can be read from and written to by pretty much every OS, but the `rootfs` cannot. Formatting `rootfs` as `FAT` is problematic. While we could write the logged data to the `boot` partition, it is _very_ small and contains a lot of "delicate" files that we don't want modified. So, we're going to create another `FAT` partition to hold the data.
+
+## Partitioning in Pictures
+##### In pictures
+
+_Note: partition widths are not to scale!_
+
+_Other note: the sizes here don't matter that much - a 16GB microSD card is definitely more than enough for everything._
+
+When you first flash a 16GB microSD card with Raspbian, the partitions look something like this:
+```
++-------+-------------+------------------+----------------------------+
+|       |             |                  |                            |
+| free  |    boot     |     rootfs       |         free               |
+| space |             |                  |         space              |
+|       |    268MB    |      1.6GB       |                            |
+| 4.2MB |     FAT     |      ext4        |         14.2GB             |
+|       |             |                  |                            |
++-------+-------------+------------------+----------------------------+
+```
+
+Normally when the RPi boots for the first time it resizes the `rootfs` partition to fill the remaining space, making the partitions look something like this:
+```
++-------+-------------+-----------------------------------------------+
+|       |             |                                               |
+| free  |    boot     |                 rootfs                        |
+| space |             |                                               |
+|       |    268MB    |                 15.8GB                        |
+| 4.2MB |     FAT     |                  ext4                         |
+|       |             |                                               |
++-------+-------------+-----------------------------------------------+
+```
+
+Instead, we want to add our `data` partition to the microSD card _before_ it takes up the remaining space.
+
+**NOTE: We want to add the `data` partition at the _end_ of the available free space - partitions _need to be continuous_. Otherwise, the RPi won't be able to grow `rootfs` at all, and potentially won't have any extra space on the main filesystem.**
+
+After a 5GB partition named `data` and formatted with `FAT` is created, but before the RPi boots for the first time, it'll look something like this:
+```
++-------+-------------+------------------+-----------+----------------+
+|       |             |                  |           |                |
+| free  |    boot     |      rootfs      |   free    |      data      |
+| space |             |                  |   space   |                |
+|       |    268MB    |       1.6GB      |           |      5GB       |
+| 4.2MB |     FAT     |       ext4       |   9.2GB   |      FAT       |
+|       |             |                  |           |                |
++-------+-------------+------------------+-----------+----------------+
+```
+
+And after it boots for the first time (and the final format of the microSD card):
+```
++-------+-------------+------------------------------+----------------+
+|       |             |                              |                |
+| free  |    boot     |            rootfs            |      data      |
+| space |             |                              |                |
+|       |    268MB    |            10.8GB            |      5GB       |
+| 4.2MB |     FAT     |             ext4             |      FAT       |
+|       |             |                              |                |
++-------+-------------+------------------------------+----------------+
+```
+
 # Software Overview
 TODO issue 32
 # Testing Overview
