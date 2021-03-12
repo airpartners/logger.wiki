@@ -80,7 +80,7 @@ And after it boots for the first time (and the final format of the microSD card)
 +-------+-------------+------------------------------+----------------+
 ```
 
-# Software Overview
+# Software Structure
 TODO issue 32
 # Testing Overview
 TODO issue 32
