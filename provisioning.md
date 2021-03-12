@@ -46,7 +46,7 @@ This is theoretically possible to do at any point after the first boot, but I've
 _Additional aside:_
 This could all be avoided by having the RPi write data to a flash drive - I wasn't able to find an easy solution for automatically finding, mounting, and accessing a flash drive though. The other option would be to only mount a _specific_ flash drive on boot, similar to how the `data` partition is mounted.
 
-For additional explanation and rationale, consult the [background and rationale section of the software overview page of this wiki](https://github.com/airpartners/logger/wiki/software-overview#partitioning-background-and-rationale).
+For additional explanation, consult the [partioning rationale section of the software overview page of this wiki](https://github.com/airpartners/logger/wiki/software-overview#partitioning-rationale).
 
 #### Actually doing it
 
@@ -60,63 +60,7 @@ Your goals are to:
 
 _NOTE: Once you've created the partition, the RPi still won't know to where to mount it so you can write and read files to it. That process is covered in [Mount data partition](#mount-data-partition)._
 
-##### In pictures
-
-_Note: partition widths are not to scale!_
-
-_Other note: the sizes here don't matter that much - a 16GB microSD card is definitely more than enough for everything._
-
-When you first flash a 16GB microSD card with Raspbian, the partitions look something like this:
-```
-+-------+-------------+------------------+----------------------------+
-|       |             |                  |                            |
-| free  |    boot     |     rootfs       |         free               |
-| space |             |                  |         space              |
-|       |    268MB    |      1.6GB       |                            |
-| 4.2MB |     FAT     |      ext4        |         14.2GB             |
-|       |             |                  |                            |
-+-------+-------------+------------------+----------------------------+
-```
-
-Normally when the RPi boots for the first time it resizes the `rootfs` partition to fill the remaining space, making the partitions look something like this:
-```
-+-------+-------------+-----------------------------------------------+
-|       |             |                                               |
-| free  |    boot     |                 rootfs                        |
-| space |             |                                               |
-|       |    268MB    |                 15.8GB                        |
-| 4.2MB |     FAT     |                  ext4                         |
-|       |             |                                               |
-+-------+-------------+-----------------------------------------------+
-```
-
-Instead, we want to add our `data` partition to the microSD card _before_ it takes up the remaining space.
-
-**NOTE: We want to add the `data` partition at the _end_ of the available free space - partitions _need to be continuous_. Otherwise, the RPi won't be able to grow `rootfs` at all, and potentially won't have any extra space on the main filesystem.**
-
-After a 5GB partition named `data` and formatted with `FAT` is created, but before the RPi boots for the first time, it'll look something like this:
-```
-+-------+-------------+------------------+-----------+----------------+
-|       |             |                  |           |                |
-| free  |    boot     |      rootfs      |   free    |      data      |
-| space |             |                  |   space   |                |
-|       |    268MB    |       1.6GB      |           |      5GB       |
-| 4.2MB |     FAT     |       ext4       |   9.2GB   |      FAT       |
-|       |             |                  |           |                |
-+-------+-------------+------------------+-----------+----------------+
-```
-
-And after it boots for the first time (and the final format of the microSD card):
-```
-+-------+-------------+------------------------------+----------------+
-|       |             |                              |                |
-| free  |    boot     |            rootfs            |      data      |
-| space |             |                              |                |
-|       |    268MB    |            10.8GB            |      5GB       |
-| 4.2MB |     FAT     |             ext4             |      FAT       |
-|       |             |                              |                |
-+-------+-------------+------------------------------+----------------+
-```
+For a visual explanation, consult the [partitioning in pictures section of the software overview page of this wiki](https://github.com/airpartners/logger/wiki/software-overview#partitioning-in-pictures).
 
 ### Prep login options
 
