@@ -1,3 +1,7 @@
+# Next Steps
+This page contains information regarding the next steps for this repository and the logger hardware.
+
+## December 2020 Update
 Welcome current/new Air Quality team member(s)! Here's what's on the agenda since the end of the Fall 2020 Semester:
 - We're seeing some limit switch issues on the motor controller board. Here's the [issue](https://github.com/airpartners/logger/issues/1) tracking it. An important note for debugging this on sensor box 2 is that the connection is a little weird because we weren't able to get the appropriate connector due to lack of stockroom access. As a result, the limit switch is configured on the Y+, Y- pins, but it should be the same except for a change in the expected latch configuration.
 - We're seeing an MCPC logger error when trying to get a constant 1 Hz data stream saved to the Raspberry Pi. Here's the [issue](https://github.com/airpartners/logger/issues/2) tracking it.
