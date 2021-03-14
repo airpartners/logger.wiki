@@ -1,3 +1,6 @@
+# Hardware Overview
+This page covers basic information about the hardware we are currently using with the sensor box. This includes general information about each of the components we use and specifics about the current status of each box.
+
 ## Components
 ### Raspberry Pi
 Both sensor boxes use a  Raspberry Pi 2 Model B with Raspbian buster. Their login details are available in this [document](https://docs.google.com/document/d/1njFb1QFZ62jWAXV00XRzt5vZCRQDa_PW3KYcA1t3EAE/edit?usp=sharing), which should be accessible to any member of the air partners google drive.
