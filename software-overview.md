@@ -1,8 +1,10 @@
-# Repository Structure
+# Software Overview
+This page covers basic information and explanations/rationales associated with the software in this repository and the provisioning procedure required to set up a new raspberry pi. 
+## Repository Structure
 TODO issue 32
-## Releases
+### Releases
 While we likely (at this point in the project, anyways) do not need to be doing regular production builds, we should be keeping track of what version is running in the field on specific devices and on the backup images we are using for provisioning. Every time we use new software in the field, we should create a release [here](https://github.com/airpartners/logger/releases) using [semantic versioning](https://semver.org/). The description should include major issues with the build and some information with regard to its state in the field. We can definitely pivot to some other system in the future if need be, but we need to keep track of software versions on our devices somewhere so we can interpret results and debug effectively.
-# Provisioning Overview
+## Provisioning Overview
 TODO issue 32
 ## Partitioning Rationale
 _If you aren't familiar with hard drives, partitions, or filesystems (or you'd like a refresher) this is for you!_
@@ -23,8 +25,7 @@ Various commercial/paid drivers also exist for Windows and MacOS.
 
 In the case of the Raspberry Pi, the `boot` partition is formatted with `FAT`, and the `rootfs` partition is formatted with `ext4`. This means that the `boot` partition can be read from and written to by pretty much every OS, but the `rootfs` cannot. Formatting `rootfs` as `FAT` is problematic. While we could write the logged data to the `boot` partition, it is _very_ small and contains a lot of "delicate" files that we don't want modified. So, we're going to create another `FAT` partition to hold the data.
 
-## Partitioning in Pictures
-##### In pictures
+### Partitioning in Pictures
 
 _Note: partition widths are not to scale!_
 
@@ -82,7 +83,7 @@ And after it boots for the first time (and the final format of the microSD card)
 +-------+-------------+------------------------------+----------------+
 ```
 
-# Software Structure
+## Software Structure
 TODO issue 32
-# Testing Overview
+## Testing Overview
 TODO issue 32
