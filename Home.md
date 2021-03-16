@@ -8,6 +8,8 @@ Welcome to the ade-logger wiki!
 - [[troubleshooting]] includes information about common fixes and debugging tools and techniques.
 - [[next steps]] should contain the most up-to-date information about the work needed for this repository and the sensing hardware. This should (at minimum) get updated at the end of every semester.
 
+If you are working on this project, please try to keep this wiki (or some other easy-to-access documentation) up to date. If you are not directly working on this project but have a clarifying question or constructive suggestion, feel free to file a [GitHub issue](https://github.com/airpartners/logger/issues).
+
 A note on editing - take care when changing the wording of headers, they are used to link between pages and sections with anchor links. See [this unofficial gist for a little more information](https://gist.github.com/asabaylus/3071099).
 
 **FYI this wiki is also git repository!**
