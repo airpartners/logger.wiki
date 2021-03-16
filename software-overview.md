@@ -1,30 +1,20 @@
 # Software Overview
 This page covers basic information and explanations/rationales associated with the software in this repository and the provisioning procedure required to set up a new raspberry pi. 
 ## Repository Structure
-TODO issue 32
+The base-level directory of this repository contain the programs required for provisioning, shared utility code, and programs that can run on startup for specific sensor box functionality. As of Spring 2021, it contains the following programs:
+
+- **[log-and-switch.py](https://github.com/airpartners/logger/blob/master/log-and-switch.py)**: A program that both logs data from the MCPC to a file on the raspberry pi and switches the three-way valve on a specified interval. This program gets its input variables from environment variables set by systemd and (when configuring a complete logger with both a valve and MCPC) can be configured to start as soon as the logger receives power.
+- **[log.py](https://github.com/airpartners/logger/blob/master/log.py)**: A program that logs data from the MCPC to a file on the raspberry pi. It requires manual configuration of input arguments for the valve port and valve period.
+- **[valveswitch.py](https://github.com/airpartners/logger/blob/master/valveswitch.py)**: A program that switches the three way valve on a specified interval. It requires manual configuration of input arguments for the valve port and valve period.
+- **[logger.env.template](https://github.com/airpartners/logger/blob/master/logger.env.template)**: A template for the `.env` file to set the values for the environment variables necessary for the logging program. When provisioning, validate that the values are correct and then copy this file to the `/boot` directory.
+- **[logger.service](https://github.com/airpartners/logger/blob/master/logger.service)**: A copy of the `.service` file to configure systemd for use with the logging program. When provisioning, copy this file to the `/etc/systemd/system/` directory.
+- **[serialdevices.py](https://github.com/airpartners/logger/blob/master/serialdevices.py)**: A program containing the utility classes and methods used to manage MCPC and three-way valve objects.
+
+The [test scripts](https://github.com/airpartners/logger/wiki/software-overview#test-scripts) located in the [test directory](https://github.com/airpartners/logger/tree/master/test) contain additional test code separate from this core components.
 ### Releases
 While we likely (at this point in the project, anyways) do not need to be doing regular production builds, we should be keeping track of what version is running in the field on specific devices and on the backup images we are using for provisioning. Every time we use new software in the field, we should create a release [here](https://github.com/airpartners/logger/releases) using [semantic versioning](https://semver.org/). The description should include major issues with the build and some information with regard to its state in the field. We can definitely pivot to some other system in the future if need be, but we need to keep track of software versions on our devices somewhere so we can interpret results and debug effectively.
 ## Provisioning Overview
 TODO issue 32
-## Partitioning Rationale
-_If you aren't familiar with hard drives, partitions, or filesystems (or you'd like a refresher) this is for you!_
-
-Hard drives are usually divided up into groups called _partitions_. Each partition can be _formatted_ with a different _filesystem_, which have different features and compatibility across operating systems. When you plug in a hard drive to your computer, you'll usually see all of the partitions on that hard drive appear as separate disks (on a windows computer, for example, what is listed as the `C:\` drive is actually the main windows partition on your hard drive, probably formatted with a filesystem called `NTFS`). In unix operating systems, partitions from hard drives can be _mounted_ so they appear as directories within other partitions.
-
-The Raspbian iso file, and a microSD card flashed with it, usually has two partitions, `boot` and `rootfs`. The `boot` partition contains some configuration and scripts needed to start the computer - as part of the boot process it mounts the `rootfs` partition at `/`, which contains all of the files and programs for running the computer. It also mounts the `boot` partition as `/boot`, _inside_ of where the `rootfs` partition is mounted. Whenever you read or write a file in `/boot`, it is actually reading and writing from the `boot` partition on the microSD card.
-
-Why does this matter? It mostly comes down to different filesystems not being compatible across operating systems.
-
-Some common filesystems are:
-- `NTFS`, created and used by Microsoft. Linux can read/write to it, MacOS can read-only.
-- `HFS`, `HFS+`, created and used by Apple. Not natively supported by Windows or Linux.
-- `ext4`, often the default filesystem for Linux systems. Not natively supported by Windows or MacOS.
-- `FAT`, `FAT12`, `FAT16`, `FAT32`, an ancient (and limited) format supported by everything. Often used with flash drives.
-
-Various commercial/paid drivers also exist for Windows and MacOS.
-
-In the case of the Raspberry Pi, the `boot` partition is formatted with `FAT`, and the `rootfs` partition is formatted with `ext4`. This means that the `boot` partition can be read from and written to by pretty much every OS, but the `rootfs` cannot. Formatting `rootfs` as `FAT` is problematic. While we could write the logged data to the `boot` partition, it is _very_ small and contains a lot of "delicate" files that we don't want modified. So, we're going to create another `FAT` partition to hold the data.
-
 ### Partitioning in Pictures
 
 _Note: partition widths are not to scale!_
@@ -82,8 +72,28 @@ And after it boots for the first time (and the final format of the microSD card)
 |       |             |                              |                |
 +-------+-------------+------------------------------+----------------+
 ```
+### Partitioning Rationale
+_If you aren't familiar with hard drives, partitions, or filesystems (or you'd like a refresher) this is for you!_
+
+Hard drives are usually divided up into groups called _partitions_. Each partition can be _formatted_ with a different _filesystem_, which have different features and compatibility across operating systems. When you plug in a hard drive to your computer, you'll usually see all of the partitions on that hard drive appear as separate disks (on a windows computer, for example, what is listed as the `C:\` drive is actually the main windows partition on your hard drive, probably formatted with a filesystem called `NTFS`). In unix operating systems, partitions from hard drives can be _mounted_ so they appear as directories within other partitions.
+
+The Raspbian iso file, and a microSD card flashed with it, usually has two partitions, `boot` and `rootfs`. The `boot` partition contains some configuration and scripts needed to start the computer - as part of the boot process it mounts the `rootfs` partition at `/`, which contains all of the files and programs for running the computer. It also mounts the `boot` partition as `/boot`, _inside_ of where the `rootfs` partition is mounted. Whenever you read or write a file in `/boot`, it is actually reading and writing from the `boot` partition on the microSD card.
+
+Why does this matter? It mostly comes down to different filesystems not being compatible across operating systems.
+
+Some common filesystems are:
+- `NTFS`, created and used by Microsoft. Linux can read/write to it, MacOS can read-only.
+- `HFS`, `HFS+`, created and used by Apple. Not natively supported by Windows or Linux.
+- `ext4`, often the default filesystem for Linux systems. Not natively supported by Windows or MacOS.
+- `FAT`, `FAT12`, `FAT16`, `FAT32`, an ancient (and limited) format supported by everything. Often used with flash drives.
+
+Various commercial/paid drivers also exist for Windows and MacOS.
+
+In the case of the Raspberry Pi, the `boot` partition is formatted with `FAT`, and the `rootfs` partition is formatted with `ext4`. This means that the `boot` partition can be read from and written to by pretty much every OS, but the `rootfs` cannot. Formatting `rootfs` as `FAT` is problematic. While we could write the logged data to the `boot` partition, it is _very_ small and contains a lot of "delicate" files that we don't want modified. So, we're going to create another `FAT` partition to hold the data.
+
 
 ## Software Structure
 TODO issue 32
-## Testing Overview
+## Test Scripts
+The testing scripts located in the [test](https://github.com/airpartners/logger/tree/master/test) directory.
 TODO issue 32
