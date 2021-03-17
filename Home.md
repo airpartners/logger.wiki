@@ -1,7 +1,7 @@
 Welcome to the ade-logger wiki!
 
 - [[deployment]] is a guide to setting up the sensor box in a room.
-- The [[runbook]] has information for operating and debugging a sensor box (if you're having trouble running it, checkout the [Troubleshooting section](runbook#troubleshooting)).
+- The [[runbook]] has information for operating and debugging a sensor box (if you're having trouble running it, checkout the [troubleshooting section](runbook#troubleshooting)).
 - [[provisioning]] covers setting up a new raspberry pi from scratch.
 - [[hardware overview]] covers basic information about the hardware we are currently using with the sensor box. This includes general information about each of the components we use and specifics about the current status of each box.
 - [[software overview]] covers basic information and explanations/rationales associated with the software in this repository and the provisioning procedure.
