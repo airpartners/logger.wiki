@@ -15,7 +15,7 @@ The [test scripts](https://github.com/airpartners/logger/wiki/software-overview#
 While we likely (at this point in the project, anyways) do not need to be doing regular production builds, we should be keeping track of what version is running in the field on specific devices and on the backup images we are using for provisioning. Every time we use new software in the field, we should create a release [here](https://github.com/airpartners/logger/releases) using [semantic versioning](https://semver.org/). The description should include major issues with the build and some information with regard to its state in the field. We can definitely pivot to some other system in the future if need be, but we need to keep track of software versions on our devices somewhere so we can interpret results and debug effectively.
 
 ## Provisioning Overview
-The [[provisioning]] wiki page provides a comprehensive overview of the steps required to flash the appropriate image on the raspberry pi, configure the data partition, install dependencies, clone and set up the logger repository and associated systemd processes, and connect to serial devices. It also provides an explanation of how and why we use systemd, and the [Software Structure](https://github.com/airpartners/logger/wiki/software-overview/#software-structure) section of this page contains additional details about how each of the components interact. The image below shows the role of each of the provisioning-related components in configuring and running the logging and switching process at startup.
+The [[provisioning]] wiki page provides a comprehensive overview of the steps required to flash the appropriate image on the raspberry pi, configure the data partition, install dependencies, clone and set up the logger repository and associated systemd processes, and connect to serial devices. It also provides an explanation of how and why we use systemd. For some quick context, the image below shows the role of each of the provisioning-related components in configuring and running the logging and switching process at startup.
 
 ![systemd configuration diagram](https://github.com/airpartners/logger/blob/master/images/diagrams/log-and-switch-overview.jpg)
 
@@ -94,8 +94,13 @@ And after it boots for the first time (and the final format of the microSD card)
 |       |             |                              |                |
 +-------+-------------+------------------------------+----------------+
 ```
-## Software Structure
-TODO issue 32
+## Code Structure
+
+The majority of the actual configuration of and interaction with both the three-way valve and the MCPC happens in [serialdevices.py](https://github.com/airpartners/logger/blob/master/serialdevices.py). This file contains the source code for the SerialDevice base class, which contains common methods associated with both peripheral devices. Both the MCPC class and BS1010 class inherit from the SerialDevice class, and the ThreeWayValve class inherits from the BS1010 class. This design prioritizes sharing code between shared components and allows for a more consolidated debugging strategy. The diagram below illustrates the relationships between and specific roles of each of these classes.
+
+![serial devices class overview](https://github.com/airpartners/logger/blob/master/images/diagrams/serial-devices-diagram.jpg)
+
+For additional context on the hardware, including links to manuals that provide additional insight into the serial commands, check out the [hardware overview](https://github.com/airpartners/logger/wiki/hardware-overview) section of the wiki. Hopefully, the context in the wiki and the docstrings in the source should provide adequate background information, but please feel free to file a GitHub issue with any additional questions.
 ## Test Scripts
 The testing scripts located in the [test](https://github.com/airpartners/logger/tree/master/test) directory.
 TODO issue 32
