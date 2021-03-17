@@ -38,5 +38,7 @@ The three-way valve motor controller board requires a serial connection to the R
 Most resolved three-way valve failures encountered so far are due to faulty hardware. The limit switches, motor controller board, and actual motor can all fail. The [testing programs](https://github.com/airpartners/logger/tree/master/test) contain specific programs to isolate each individual component to validate that it is still working as expected. Testing with known good hardware (if available) also provides a quick way to check if a component need replacement.
 
 ### Testing Software
-From there, there are a few [testing programs](https://github.com/airpartners/logger/tree/master/test) you can use to iteratively debug each component of the system, from the serial connection to the component itself. If you are truly stuck and have exhausted manual testing and consulting the manual, reach out to Scott about getting in touch with external contacts.
+From there, there are a few [testing programs](https://github.com/airpartners/logger/tree/master/test) you can use to iteratively debug each component of the system, from the serial connection to the component itself. When running test code, be sure that you know what the status of the systemd process is, and if you are trying to do an isolated test, be sure to call `sudo systemctl stop logger` first to stop the existing process. 
+
+If you are truly stuck and have exhausted manual testing and consulting the manual, reach out to Scott about getting in touch with external contacts.
 
