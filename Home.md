@@ -1,4 +1,4 @@
-Welcome to the ade-logger wiki!
+Welcome to the ade-logger wiki! This contains information about our logger (used interchangeably with the name "sensor box") which does indoor-outdoor sampling and particle concentration measurement.
 
 - [[deployment]] is a guide to setting up the sensor box in a room.
 - The [[runbook]] has information for operating and debugging a sensor box (if you're having trouble running it, checkout the [troubleshooting section](runbook#troubleshooting)).
