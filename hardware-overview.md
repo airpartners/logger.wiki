@@ -32,5 +32,5 @@ We have [this manual](https://drive.google.com/file/d/1SEZQxQ8lscoIVZOBdvK0lwJb1
 
 ![three-way valve overall setup](https://github.com/airpartners/logger/blob/master/images/photos/mcpc_connections.JPG)
 
-## Current State
+## Current State (as of March 2021)
 We currently have one complete sensor box (with MCPC, BS1010, valve, and raspberry pi) deployed in the field. We also have a variety of components in the air partners lab that we need to validate and prepare so that we can have a second sensor box. See [issue 37](https://github.com/airpartners/logger/issues/37) for additional context and updates.
