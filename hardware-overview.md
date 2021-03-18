@@ -1,8 +1,8 @@
 # Hardware Overview
-This page covers basic information about the hardware we are currently using with the sensor box. This includes general information about each of the components we use and specifics about the current status of each box.
+This page covers basic information about the hardware we are currently using with the logger. This includes general information about each of the components we use and specifics about the current status of the hardware we have.
 
 ## Overall System
-The sensor box system includes a [raspberry pi](https://github.com/airpartners/logger/wiki/hardware-overview#raspberry-pi), an [MCPC particle counter](https://github.com/airpartners/logger/wiki/hardware-overview#MCPC), and a [motor controller with connected three-way valve](https://github.com/airpartners/logger/wiki/hardware-overview#motor-controller). The block diagram below provides a general illustration of how each of the components receive power and signal.
+The sensor box system includes a [raspberry pi](https://github.com/airpartners/logger/wiki/hardware-overview#raspberry-pi), an [MCPC particle counter](https://github.com/airpartners/logger/wiki/hardware-overview#MCPC), and a [motor controller with connected three-way valve](https://github.com/airpartners/logger/wiki/hardware-overview#motor-controller-and-valve). The block diagram below provides a general illustration of how each of the components receive power and signal.
 
 ![system block diagram](https://github.com/airpartners/logger/blob/master/images/diagrams/hardware-components.jpg)
 
@@ -10,22 +10,26 @@ When stored in a box and deployed in the field, it might look something like thi
 
 ![sensor box overall setup](https://github.com/airpartners/logger/blob/master/images/photos/overall_setup.JPG)
 
-## Components
+## Components4
 ### Raspberry Pi
-Both sensor boxes use a  Raspberry Pi 2 Model B with Raspbian buster. Their login details are available in this [document](https://docs.google.com/document/d/1njFb1QFZ62jWAXV00XRzt5vZCRQDa_PW3KYcA1t3EAE/edit?usp=sharing), which should be accessible to any member of the air partners google drive.
+We currently use a Raspberry Pi 2 Model B with Raspbian buster. Their login details are available in this [document](https://docs.google.com/document/d/1njFb1QFZ62jWAXV00XRzt5vZCRQDa_PW3KYcA1t3EAE/edit?usp=sharing), which should be accessible to any member of the air partners google drive. The [[provisioning]] and [[runbook]] sections of this wiki provide additional insight into how to connect to and run code on the raspberry pi. The raspberry pi should also have a [PiJuice UPS]](https://github.com/airpartners/logger/wiki/provisioning#setup-and-configure-pijuice-service) installed on it to allow for soft shutdown in the case of a power failure.
 
-### Motor Controller
-Both boards use the BS1010 board by Peter Norberg Consulting. While the organization no longer exists and the website is no longer available, we have this [documentation](https://drive.google.com/file/d/10m2YmRpfCjHfoIVr7AgrPIBy6qJceiNQ/view?usp=sharing) for the board. This [folder](https://drive.google.com/file/d/1ZFJOA9pqZtoaNlTyxmYGY-dxe52Six3E/view?usp=sharing) contains some test code in Visual Basic and additional data. 
+The image below shows the Raspberry Pi (without the UPS) with its connections labeled.
+![sensor box overall setup](https://github.com/airpartners/logger/blob/master/images/photos/raspi_connections.jpg)
+
+### Motor Controller and Valve
+We currently use by Peter Norberg Consulting and its associated three-way valve motor. While the organization no longer exists and the website is no longer available, we have this [documentation](https://drive.google.com/file/d/10m2YmRpfCjHfoIVr7AgrPIBy6qJceiNQ/view?usp=sharing) for the board. This [folder](https://drive.google.com/file/d/1ZFJOA9pqZtoaNlTyxmYGY-dxe52Six3E/view?usp=sharing) contains some test code in Visual Basic and additional data. The picture below shows the BS1010 with its connections labeled.
+
+![sensor box overall setup](https://github.com/airpartners/logger/blob/master/images/photos/bs1010_connections.jpg)
+
+The three-way valve contains a small dial which moves based on the motor position and also has two limit switches on it to provide the raspberry pi and motor controller board with information about the absolute position of the motor at a given time. the image below shows a (very rough) picture of the three-way valve with its connections labeled.
+
+![three-way valve overall setup](https://github.com/airpartners/logger/blob/master/images/photos/valve_connections.jpg)
 
 ### MCPC
-We have [this manual](https://drive.google.com/file/d/1SEZQxQ8lscoIVZOBdvK0lwJb1oB6gX-C/view?usp=sharing) for the particle counter within each box. 
+We have [this manual](https://drive.google.com/file/d/1SEZQxQ8lscoIVZOBdvK0lwJb1oB6gX-C/view?usp=sharing) for the particle counter within each box. The MCPC is very fragile and sensitive. It has both its own onboard logging to an SD card and it sends data back to the raspberry pi over serial. The diagram below shows the MCPC with its connection labeled.
 
-## Current State (as of Dec 2020)
-### Sensor Box 1 
-Sensor box 1 was having some motor-controller related failures that we were able to solve by swapping the motor controller board with the board from sensor box 2, at which point we started to see the [sensor box 2 resetting failure](https://github.com/airpartners/logger/issues/1). It does have a PiJuice UPS which is useful for soft shutdown.
+![three-way valve overall setup](https://github.com/airpartners/logger/blob/master/images/photos/valve_connections.jpg)
 
-### Sensor Box 2
-Sensor box 2 has some motor controller related failures (see the associated [GitHub issue](https://github.com/airpartners/logger/issues/2)) and still needs a pijuice UPS (buy it [here](https://www.digikey.com/en/products/detail/pi-supply/PIS-0212/8136038?s=N4IgjCBcoLQdIDGUAuAnArgUwDQgPZQDa4AnGAAwgC6AvrXgEzEgAKAkgMowWNjN0gA)). 
-
-### Both
-Both boxes have issues involving their individual motor controllers and MCPC logging failures. Furthermore, both boxes could benefit from additional power management, wire/port consolidation, and additional testing. See some of the [next steps](https://github.com/airpartners/logger/wiki/next-steps) for additional details. 
+## Current State
+We currently have one complete sensor box (with MCPC, BS1010, valve, and raspberry pi) deployed in the field. We also have a variety of components in the air partners lab that we need to validate and prepare so that we can have a second sensor box. See [issue 37](https://github.com/airpartners/logger/issues/37) for additional context and updates.
