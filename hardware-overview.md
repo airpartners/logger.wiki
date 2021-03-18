@@ -30,7 +30,7 @@ The three-way valve contains a small dial which moves based on the motor positio
 ### MCPC
 We have [this manual](https://drive.google.com/file/d/1SEZQxQ8lscoIVZOBdvK0lwJb1oB6gX-C/view?usp=sharing) for the particle counter within each box. The MCPC is very fragile and sensitive. It has both its own onboard logging to an SD card and it sends data back to the raspberry pi over serial. The diagram below shows the MCPC with its connection labeled.
 
-![three-way valve overall setup](https://github.com/airpartners/logger/blob/master/images/photos/mcpc_onnections.JPG)
+![three-way valve overall setup](https://github.com/airpartners/logger/blob/master/images/photos/mcpc_connections.JPG)
 
 ## Current State
 We currently have one complete sensor box (with MCPC, BS1010, valve, and raspberry pi) deployed in the field. We also have a variety of components in the air partners lab that we need to validate and prepare so that we can have a second sensor box. See [issue 37](https://github.com/airpartners/logger/issues/37) for additional context and updates.
