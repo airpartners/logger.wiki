@@ -19,7 +19,7 @@ The image below shows the Raspberry Pi (without the UPS) with its connections la
 ![sensor box overall setup](https://github.com/airpartners/logger/blob/master/images/photos/raspi_connections.JPG)
 
 ### Motor Controller and Valve
-We currently use by Peter Norberg Consulting and its associated three-way valve motor. While the organization no longer exists and the website is no longer available, we have this [documentation](https://drive.google.com/file/d/10m2YmRpfCjHfoIVr7AgrPIBy6qJceiNQ/view?usp=sharing) for the board. This [folder](https://drive.google.com/file/d/1ZFJOA9pqZtoaNlTyxmYGY-dxe52Six3E/view?usp=sharing) contains some test code in Visual Basic and additional data. The picture below shows the BS1010 with its connections labeled.
+We currently use a controller by Peter Norberg Consulting and its associated three-way valve motor. While the organization no longer exists and the website is no longer available, we have this [documentation](https://drive.google.com/file/d/10m2YmRpfCjHfoIVr7AgrPIBy6qJceiNQ/view?usp=sharing) for the board. This [folder](https://drive.google.com/file/d/1ZFJOA9pqZtoaNlTyxmYGY-dxe52Six3E/view?usp=sharing) contains some test code in Visual Basic and additional data. The picture below shows the BS1010 with its connections labeled.
 
 ![sensor box overall setup](https://github.com/airpartners/logger/blob/master/images/photos/bs1010_connections.JPG)
 
