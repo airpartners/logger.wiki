@@ -1,14 +1,14 @@
 # Provisioning
 
-This is meant to be a guide to setup a Raspberry Pi from scratch as a new logger system. Reading through the [[runbook]] is probably best before starting this. Just as is mentioned there, familiarity with Linux will be helpful in starting this.
+This is a guide to setup a Raspberry Pi from scratch as a new logger system. Reading through the [[runbook]] is probably best before starting this. Just as is mentioned there, familiarity with Linux will be helpful in starting this.
 
 ## Backing up to and restoring from an ISO file
 
-You can create an ISO file from the microsd card, allowing you to backup and restore a system as easily as [the first step in the provisioning process](#flash-raspbian-image).
+You can create an ISO file from the microsd card, which allows you to backup and restore a system as easily as [the first step in the provisioning process](#flash-raspbian-image).
 
 This article covers how to do it: <https://raspberrytips.com/backup-raspberry-pi/#Create_an_image_of_the_SD_card>
 
-As mentioned in [Issue 15](https://github.com/airpartners/logger/issues/15), we should figure out how to "shrink" the partitions, making the resulting ISO much smaller. This is what the RPi foundation does for the base images they distribute.
+As mentioned in [Issue 15](https://github.com/airpartners/logger/issues/15), we should figure out how to "shrink" the partitions, making the resulting ISO much smaller. This is what the RPi foundation does for the base images they distribute. Also as mentioned in [Issue 38](https://github.com/airpartners/logger/issues/38), we should create and test a stable release image and update this document about where provisioning needs to start if we work from that image.
 
 ## Notes on using the RPi/Sensor Box
 
@@ -46,27 +46,28 @@ This is theoretically possible to do at any point after the first boot, but I've
 _Additional aside:_
 This could all be avoided by having the RPi write data to a flash drive - I wasn't able to find an easy solution for automatically finding, mounting, and accessing a flash drive though. The other option would be to only mount a _specific_ flash drive on boot, similar to how the `data` partition is mounted.
 
-For additional explanation, consult the [partioning rationale section of the software overview page of this wiki](https://github.com/airpartners/logger/wiki/software-overview#partitioning-rationale).
+For additional explanation, consult the [partitioning rationale section of the software overview page of this wiki](https://github.com/airpartners/logger/wiki/software-overview#partitioning-rationale).
 
 #### Actually doing it
 
-There are many ways to edit and create partitions on modern computers - Windows, MacOS, and Linux distributions have built-in tools for it. I'm not going to cover how to do it for each system, but there are plenty of guides out there [on the internet](https://www.wikihow.com/Create-a-Partition).
+There are many ways to edit and create partitions on modern computers - Windows, MacOS, and Linux distributions have built-in tools for it. There are specific guides [on the internet](https://www.wikihow.com/Create-a-Partition) for each operating system.
 
-Your goals are to:
+Be sure to:
 - make sure you're editing the microSD card, not the hard drive of your computer!
 - add a partition at _the end of the microSD card_, using some of the free space leftover after flashing.
-- make the partition big enough to all the potential logged data, e.g. `>= 1GB`
+- make the partition big enough to all the potential logged data, at least `>= 1GB`
 - format the partition as `FAT`, so any computer can read and write to it
 
-_NOTE: Once you've created the partition, the RPi still won't know to where to mount it so you can write and read files to it. That process is covered in [Mount data partition](#mount-data-partition)._
+
+_NOTE: Once you've created the partition, the RPi still won't know to where to mount it so you can write and read files to it. That process is covered in [Mount data partition](#mount-data-partition).
 
 For a visual explanation, consult the [partitioning in pictures section of the software overview page of this wiki](https://github.com/airpartners/logger/wiki/software-overview#partitioning-in-pictures).
 
 ### Prep login options
 
-When the RPi boots up, you'll need to login to it somehow. There are several options:
+When the RPi boots up, you'll need to log in to it somehow. There are several options:
 - Connect a monitor and keyboard
-- Enable [SSH](https://en.wikipedia.org/wiki/Ssh_(Secure_Shell)) - depending on your setup, this may mean configuring your laptop, network, and/or the RPi itself more. I won't go over it here, but the internet and [the Raspberry Pi Foundation's documentation](https://www.raspberrypi.org/documentation/remote-access/) covers this in more detail.
+- Enable [SSH](https://en.wikipedia.org/wiki/Ssh_(Secure_Shell)) - depending on your setup, this may mean configuring your laptop, network, and/or the RPi itself more. [The Raspberry Pi Foundation's documentation](https://www.raspberrypi.org/documentation/remote-access/) covers this in more detail.
 - Enable the serial console and and access it from another computer. IMHO, this is the fastest and simplest option, as long as you have the right hardware. The [runbook](runbook#connecting-to-the-raspberry-pi) covers this in more detail.
 
 I'd suggest _using the serial console_ - there is already [a cable](https://www.adafruit.com/product/954) in each sensor box. Follow [Adafruit's guide](https://learn.adafruit.com/adafruits-raspberry-pi-lesson-5-using-a-console-cable) to set it up.
@@ -77,7 +78,7 @@ Important things to note **before you plug in the Raspberry Pi for the first tim
 
 ### Boot, connect, and login
 
-Once you've setup your login method, you can insert the microSD card and plug the Pi in to power.
+Once you've set up your login method, you can insert the microSD card and plug the Pi in to power.
 
 If you're using the serial console cable, you should run the program for connecting it (`screen`, `PuTTY`, etc.)
 
@@ -274,5 +275,6 @@ This is done by changing these settings:
 - Under "System Events"
   - set both `Low battery voltage` and `No power` to `SYS_FUNC_HALT_POW_OFF`
 - Under "System Task"
-  - Set `Wakeup on charge` to something like `90%`
-  - Set `Min charge` to something like `30%`
+  - Set `Wakeup on charge` to `90%`
+  - Set `Min charge` to `30%`
+Note that these percentages have been selected somewhat arbitrarily and can be modified based on the nature of the deployment.
