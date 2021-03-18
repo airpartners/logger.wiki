@@ -1,5 +1,5 @@
 # Deployment
-This document is meant as a guide for deploying the sensor for data collection.
+This document is meant as a guide for deploying the sensor for data collection. Note this assumes you have assembled a box and completed [[provisioning]] on the raspberry pi.
 
 ## Necessary Items
 
@@ -42,9 +42,14 @@ Refer to the [[runbook]] for more information on these steps.
 - check the reported status, pressure, and temperature levels of the MCPC
 - check the status of the PiJuice backup battery
 
-### Start logging
+### Test logging and switching
+The first time you turn sensor box on, validate that it works as expected.
+1. Confirm that the valve switching functions as expected. If exposing the valve (which has a [small dial indicator](https://github.com/airpartners/logger/wiki/hardware-overview#motor-controller-and-valve)) is easy, then confirm that it switches on the expected period by visual inspection. Furthermore, if you have access to a HEPA filter cartridge, attach one of the inputs to the cartridge and allow the other input to take in indoor air; you should see the CPC logging input switch from approximately zero (when connected to the filter cartridge) 
+2. Ensure that the Raspberry Pi is saving sensor values. The easiest way to do this is to remove the SD card and examine the data file on a computer. 
+3. Lastly, ensure that the CPC is logging data to its own SD card by long pressing on the [dial below the display](https://github.com/airpartners/logger/wiki/hardware-overview#mcpc) and turning to the setting "SD Save" and ensure that it is set to "ON."
 
-Ensure that the Raspberry Pi is saving sensor values.
+### Start logging
+After testing, ensure all SD cards are back in place, one intake is outdoors and one is indoors (and none are connected to the filter cartridge), and plug the box in: from there, it should start automatically.
 
 ### Measure the room's volume
 
@@ -55,3 +60,7 @@ Estimate the volume of the room, taking into account adjacent connected rooms.
 ## Save data
 
 Make a new folder in the Dropbox data folder (talk to Scott for access to this). Add a README to the new folder with all of the information captured above and any other observations you have. Add the logged data from the Raspberry Pi once it is collected.
+
+## Teardown
+
+After a deployment, be sure to remove all sensor box components and sealing materials/associated residue. Before unplugging the CPC, long press on the [dial below the display](https://github.com/airpartners/logger/wiki/hardware-overview#mcpc) and turn to "SD Save" and turn it off. Save the logged data from the SD card following collection.
