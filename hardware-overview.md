@@ -10,11 +10,12 @@ When stored in a box and deployed in the field, it might look something like thi
 
 ![sensor box overall setup](https://github.com/airpartners/logger/blob/master/images/photos/overall_setup.JPG)
 
-## Components4
+## Components
 ### Raspberry Pi
 We currently use a Raspberry Pi 2 Model B with Raspbian buster. Their login details are available in this [document](https://docs.google.com/document/d/1njFb1QFZ62jWAXV00XRzt5vZCRQDa_PW3KYcA1t3EAE/edit?usp=sharing), which should be accessible to any member of the air partners google drive. The [[provisioning]] and [[runbook]] sections of this wiki provide additional insight into how to connect to and run code on the raspberry pi. The raspberry pi should also have a [PiJuice UPS]](https://github.com/airpartners/logger/wiki/provisioning#setup-and-configure-pijuice-service) installed on it to allow for soft shutdown in the case of a power failure.
 
 The image below shows the Raspberry Pi (without the UPS) with its connections labeled.
+
 ![sensor box overall setup](https://github.com/airpartners/logger/blob/master/images/photos/raspi_connections.jpg)
 
 ### Motor Controller and Valve
