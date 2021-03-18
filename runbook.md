@@ -97,7 +97,7 @@ To turn on the automatic starting on boot:
 sudo systemctl enable logger
 ```
 
-### Monitoring the Logging Program Output
+## Monitoring the Logging Program Output
 
 The logging program periodically outputs information and errors, and is the quickest way to start debugging an issue with the program. Because the program is run with `systemd`, this output can be viewed with the `journalctl` command:
 
@@ -111,7 +111,7 @@ To view a live feed of the program's output, include the `-f/--follow` option:
 journalctl -f -u logger
 ```
 
-### Running the Logging Program Directly
+## Running the Logging Program Directly
 
 1. `cd` into the folder that the script is located in - it should be something like `~/ade-logger/`
 2. Set the correct environment variables - there are two recommended ways to do this:
@@ -127,7 +127,7 @@ journalctl -f -u logger
   export $(grep -v '^#' logger.env | xargs)
   ``` 
 
-### Connecting the Raspberry Pi to the Internet
+## Connecting the Raspberry Pi to the Internet
 If you need to connect the raspberry pi to the internet (for operations such as sending and receiving data files, pulling down code and pushing new code to git, etc.) and have already set up the USB wifi dongle (as part of [Provisioning](https://github.com/airpartners/logger/wiki/provisioning#connect-to-network), you can connect to a new network with the following steps:
 
 First, check that the network you want to connect to. adding the SSID and password to the wpa_supplicant configuration file by calling 
@@ -146,6 +146,6 @@ network={
     psk="POPULATE_PASSWORD_HERE"
 }
 ```
-### Additional Resources
+## Additional Resources
 In addition to the information here, consult the [troubleshooting](https://github.com/airpartners/logger/wiki/troubleshooting) page for additional insight on common failures and debugging techniques,
 and reference the [hardware overview](https://github.com/airpartners/logger/wiki/hardware-overview) and [software overview](https://github.com/airpartners/logger/wiki/software-overview) pages for additional general context.
