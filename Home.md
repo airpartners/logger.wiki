@@ -1,7 +1,7 @@
 Welcome to the ade-logger wiki! This contains information about our logger (used interchangeably with the name "sensor box") which does indoor-outdoor sampling and particle concentration measurement.
 
 - [[deployment]] is a guide to setting up the sensor box in a room.
-- The [[runbook]] has information for operating and debugging a sensor box (if you're having trouble running it, checkout the [troubleshooting section](runbook#troubleshooting)).
+- The [[runbook]] has information for operating and debugging a sensor box (if you're having trouble running it, check out the [troubleshooting section](runbook#troubleshooting)).
 - [[provisioning]] covers setting up a new raspberry pi from scratch.
 - [[hardware overview]] covers basic information about the hardware we are currently using with the sensor box. This includes general information about each of the components we use and specifics about the current status of each box.
 - [[software overview]] covers basic information and explanations/rationales associated with the software in this repository and the provisioning procedure.
