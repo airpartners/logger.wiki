@@ -8,8 +8,6 @@ The internet has a lot of available resources for learning about Linux/Unix-like
 
 ## Powering the Components
 
-<!-- TODO: update this with newer, better wiring -->
-
 1. Plug the smaller Brechtel-provided power supply directly into the MCPC. It should power on immediately and start warming up.
 2. Plug the larger power supply into the wire harness. The Raspberry Pi and motor controller should light up. The Raspberry Pi should show two lights, one a constant red and another intermediately-flickering green.
 3. Once the Raspberry Pi completes its boot cycle and starts the logging program, you should hear the 3-way valve click as it "homes" on the limit switches (driving the valve until it hits a hard stop). You should see the valve move and hear an audible "click" as it presses one of the switches. This should only happen _once_, after the Raspberry Pi has booted.
@@ -37,9 +35,16 @@ Right now, the easiest way to copy these files to your computer is to:
 - insert the microSD card of the Pi into your computer and copy files from the "root" drive (this should work in MacOS/Linux just fine, but probably needs some more configuration in Windows to read the drive partition)
 - plug a USB drive into the Pi and copy them over while [logged into the Pi](#connecting-to-the-raspberry-pi).
 
-<!-- ## Checking the Date/Time -->
+## Checking the Date/Time
 
-<!-- ## Configuring Component Serial Connections -->
+Because we will be logging timestamps from the raspberry pi, we might want to confirm that the date and time match expected values and/or determine what the current values are and change them in postprocessing accordingly. To display the current date and time, use the following command:
+```
+date
+```
+If the date is incorrect, use the following command to set the date and time (but fill in the current date and time). Be careful doing this if you are working directly on a logger that is in the field so that you don't overwrite any processes or timestamps.
+```
+sudo date -s "Thu Aug  9 21:31:26 UTC 2012"
+```
 
 ## Configuring the Logging Program
 
@@ -65,8 +70,7 @@ The following variables have default values and _may_ be overridden:
 
 ## Running the Logging Program
 
-The script is configured to run after booting with `systemd`, so it is managed with the `systemctl` command as `logger` or `logger.service`. If you'd like to learn more about `systemd`, the Raspberry Pi organization's learning site has [a nice brief overview](https://www.raspberrypi.org/documentation/linux/usage/systemd.md) and links to more resources.
-<!-- Running the program through systemd is the best way to debug the program as it will be run in the field, but you can also [run the program directly](#running-the-logging-program-directly). -->
+The script is configured to run after booting with `systemd`, so it is managed with the `systemctl` command as `logger` or `logger.service`. If you'd like to learn more about `systemd`, the Raspberry Pi organization's learning site has [a nice brief overview](https://www.raspberrypi.org/documentation/linux/usage/systemd.md) and links to more resources. Running the program through systemd is the best way to debug the program as it will be run in the field, but you can also [run the program directly](#running-the-logging-program-directly). 
 
 To check the current status of the program:
 ```shell
@@ -107,7 +111,6 @@ To view a live feed of the program's output, include the `-f/--follow` option:
 journalctl -f -u logger
 ```
 
-<!--
 ### Running the Logging Program Directly
 
 1. `cd` into the folder that the script is located in - it should be something like `~/ade-logger/`
@@ -122,7 +125,8 @@ journalctl -f -u logger
   - pull them from a `.env` file like the one used by the `systemd` service. One way to do this is the somewhat verbose:
   ```shell
   export $(grep -v '^#' logger.env | xargs)
-  ``` -->
+  ``` 
+
 ### Connecting the Raspberry Pi to the Internet
 If you need to connect the raspberry pi to the internet (for operations such as sending and receiving data files, pulling down code and pushing new code to git, etc.) and have already set up the USB wifi dongle (as part of [Provisioning](https://github.com/airpartners/logger/wiki/provisioning#connect-to-network), you can connect to a new network with the following steps:
 
