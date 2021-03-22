@@ -11,7 +11,11 @@ The base-level directory of this repository contain the programs required for pr
 - **[serialdevices.py](https://github.com/airpartners/logger/blob/master/serialdevices.py)**: A program containing the utility classes and methods used to manage MCPC and three-way valve objects.
 
 The [test scripts](https://github.com/airpartners/logger/wiki/software-overview#test-scripts) located in the [test directory](https://github.com/airpartners/logger/tree/master/test) contain additional test code separate from this core components.
-### Releases
+
+### Development Workflow
+Those who are working on this project should discuss how to manage workflow on this (i.e. how to leverage pull requests/development branches, how to use the issues page, etc.). The workflow in Spring 2021 involves using the GitHub issues page to log specific issues, creating issue-specific branches for development, creating pull requests for specific branches (and validating them with actual hardware), and then pushing the changes using a squash merge whenever possible to maintain a cleaner Git history. 
+
+#### Releases
 While we likely (at this point in the project, anyways) do not need to be doing regular production builds, we should be keeping track of what version is running in the field on specific devices and on the backup images we are using for provisioning. Every time we use new software in the field, we should create a release [here](https://github.com/airpartners/logger/releases) using [semantic versioning](https://semver.org/). The description should include major issues with the build and some information with regard to its state in the field. We can definitely pivot to some other system in the future if need be, but we need to keep track of software versions on our devices somewhere so we can interpret results and debug effectively.
 
 ## Provisioning Overview
